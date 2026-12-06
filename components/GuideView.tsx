@@ -86,7 +86,7 @@ export function GuideView({ topic }: { topic: TopicId }) {
   const next = TOPIC_IDS[(idx + 1) % TOPIC_IDS.length];
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-6">
       <div className="nav-scroll flex gap-1.5 overflow-x-auto pb-1">
         {TOPIC_IDS.map((x) => (
           <Link
@@ -174,7 +174,7 @@ function SectionCard({ s, n }: { s: GuideSection; n: number }) {
   const read = !!p.guidesRead[s.id];
   const count = questionsForSection(s.id).length;
   return (
-    <section id={s.id} className="scroll-mt-28 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+    <section id={s.id} className="min-w-0 scroll-mt-28 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
@@ -230,8 +230,8 @@ function SectionCard({ s, n }: { s: GuideSection; n: number }) {
         <ul className="mt-1.5 space-y-1">
           {s.keyPoints.map((k, i) => (
             <li key={i} className="flex gap-2 text-emerald-950">
-              <span>•</span>
-              <span>
+              <span className="shrink-0">•</span>
+              <span className="min-w-0 flex-1">
                 <RichInline text={k} />
               </span>
             </li>
@@ -239,7 +239,7 @@ function SectionCard({ s, n }: { s: GuideSection; n: number }) {
         </ul>
       </div>
 
-      <div className="mt-3 grid gap-3 md:grid-cols-2">
+      <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
         <Callout tone="sky" title="🤔 Why does this work?" text={s.whyItWorks} />
         {s.memoryTrick && <Callout tone="fuchsia" title="🧠 Memory trick" text={s.memoryTrick} />}
         <Callout tone="amber" title="⚠️ Exam tip" text={s.examTip} />
@@ -288,7 +288,7 @@ function WorkedExampleCard({ w, n }: { w: GuideSection["workedExamples"][number]
             {w.steps.map((st, i) => (
               <li key={i} className="flex gap-2">
                 <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-slate-200 text-xs font-bold text-slate-700">{i + 1}</span>
-                <div className="flex-1 text-slate-800">
+                <div className="min-w-0 flex-1 text-slate-800">
                   <Rich text={st} />
                 </div>
               </li>
@@ -359,7 +359,7 @@ function Callout({ tone, title, text }: { tone: "sky" | "fuchsia" | "amber" | "s
     slate: "border-slate-200 bg-slate-50 text-slate-800",
   }[tone];
   return (
-    <div className={`rounded-2xl border p-4 ${cls}`}>
+    <div className={`min-w-0 rounded-2xl border p-4 ${cls}`}>
       <p className="text-sm font-extrabold">{title}</p>
       <Rich text={text} className="mt-1 text-[0.95rem] rich-inherit" />
     </div>

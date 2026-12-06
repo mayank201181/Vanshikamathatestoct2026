@@ -9,9 +9,11 @@ import { checkAnswer, checkWithTraps, displayAnswer, type CheckResult } from "@/
 import { gradeQA } from "@/lib/grade";
 import { qaMarks } from "@/lib/content";
 import { DIFFICULTY_META, sectionHref, sectionMeta } from "@/lib/sections";
+import { shouldHideVoiceAnswer } from "@/lib/useSpeechToText";
 import { Rich, RichInline } from "./Rich";
 import { AnswerInput } from "./AnswerInput";
 import { ShareButton } from "./ShareButton";
+import { VoiceAnswerButton } from "./VoiceAnswerButton";
 
 export type RunItem = { kind: "mcq"; q: MCQ } | { kind: "qa"; q: QA };
 
@@ -621,15 +623,25 @@ function QaCard({ qa, number, total, runId, attempt, persist }: CardProps & { qa
                   label={qa.parts.length > 1 ? `Your answer to ${name}` : "Your answer"}
                 />
               ) : (
-                <textarea
-                  value={drafts[i] ?? ""}
-                  onChange={(e) => onDraft(i, e.target.value)}
-                  disabled={checked}
-                  rows={4}
-                  aria-label={`Your explanation ${name}`}
-                  placeholder={`Explain your reasoning… (worth ${p.marks} mark${p.marks === 1 ? "" : "s"} — make ${p.marks} clear point${p.marks === 1 ? "" : "s"})`}
-                  className="w-full rounded-xl border border-slate-300 bg-white p-3 text-base text-slate-900 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-100"
-                />
+                <div>
+                  <textarea
+                    value={drafts[i] ?? ""}
+                    onChange={(e) => onDraft(i, e.target.value)}
+                    disabled={checked}
+                    rows={4}
+                    aria-label={`Your explanation ${name}`}
+                    placeholder={`Explain your reasoning… (worth ${p.marks} mark${p.marks === 1 ? "" : "s"} — make ${p.marks} clear point${p.marks === 1 ? "" : "s"})`}
+                    className="w-full rounded-xl border border-slate-300 bg-white p-3 text-base text-slate-900 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-100"
+                  />
+                  {!checked && (
+                    <VoiceAnswerButton
+                      value={drafts[i] ?? ""}
+                      onText={(next) => onDraft(i, next)}
+                      hidden={shouldHideVoiceAnswer(p)}
+                      resetKey={`${qa.id}:${i}`}
+                    />
+                  )}
+                </div>
               )}
 
               {checked && p.answer && r && (
