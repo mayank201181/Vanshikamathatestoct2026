@@ -26,34 +26,36 @@ export async function generateMetadata({
 /** A table to fill in on paper: "?" cells print as empty boxes. */
 function PaperTable({ table }: { table: DataTable }) {
   return (
-    <table className="my-3 border-collapse text-sm">
-      <thead>
-        <tr>
-          {table.headers.map((h, i) => (
-            <th
-              key={i}
-              className="border border-slate-500 bg-slate-100 px-3 py-1.5 text-center font-semibold"
-            >
-              <RichInline text={h} />
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {table.rows.map((r, ri) => (
-          <tr key={ri}>
-            {r.map((c, ci) => (
-              <td
-                key={ci}
-                className={`border border-slate-500 px-3 py-2 text-center ${ci === 0 ? "font-semibold" : "min-w-14"}`}
+    <div className="my-3 max-w-full overflow-x-auto print:overflow-visible">
+      <table className="border-collapse text-sm">
+        <thead>
+          <tr>
+            {table.headers.map((h, i) => (
+              <th
+                key={i}
+                className="border border-slate-500 bg-slate-100 px-3 py-1.5 text-center font-semibold"
               >
-                {c.trim() === "?" ? "" : <RichInline text={c} />}
-              </td>
+                <RichInline text={h} />
+              </th>
             ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {table.rows.map((r, ri) => (
+            <tr key={ri}>
+              {r.map((c, ci) => (
+                <td
+                  key={ci}
+                  className={`border border-slate-500 px-3 py-2 text-center ${ci === 0 ? "font-semibold" : "min-w-14"}`}
+                >
+                  {c.trim() === "?" ? "" : <RichInline text={c} />}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -62,8 +64,8 @@ function Answer({ marks }: { marks: number }) {
   return (
     <div className="mt-1">
       <div style={{ minHeight: `${2.2 + marks * 1.3}rem` }} />
-      <div className="flex items-end justify-end gap-3">
-        <span className="inline-block w-44 border-b border-slate-700" />
+      <div className="flex flex-wrap items-end justify-end gap-2 sm:gap-3">
+        <span className="inline-block w-36 border-b border-slate-700 sm:w-44" />
         <span className="whitespace-nowrap text-sm text-slate-600">
           ({marks} mark{marks === 1 ? "" : "s"})
         </span>
@@ -110,9 +112,9 @@ function Question({ q, n }: { q: QA; n: number }) {
                 {(p.label || prompt) && (
                   <div className="flex gap-2">
                     {p.label && (
-                      <span className="font-semibold">({p.label})</span>
+                      <span className="shrink-0 font-semibold">({p.label})</span>
                     )}
-                    {prompt && <Rich text={prompt} className="flex-1" />}
+                    {prompt && <Rich text={prompt} className="min-w-0 flex-1" />}
                   </div>
                 )}
                 <Answer marks={p.marks} />
@@ -135,7 +137,7 @@ export default async function PrintPaper({
   if (!paper) notFound();
   const total = paper.questions.reduce((s, q) => s + qaMarks(q), 0);
   return (
-    <div className="paper mx-auto max-w-3xl rounded-2xl bg-white p-6 text-slate-900 shadow-sm print:rounded-none print:p-0 print:shadow-none">
+    <div className="paper mx-auto max-w-3xl overflow-x-hidden rounded-2xl bg-white p-4 text-slate-900 shadow-sm sm:p-6 print:overflow-visible print:rounded-none print:p-0 print:shadow-none">
       <div className="no-print mb-5 flex flex-wrap items-center gap-2 text-sm">
         <PrintButton />
         <Link
@@ -159,10 +161,10 @@ export default async function PrintPaper({
           Fractions, percentages, ratio and proportion · Expressions,
           substitution, sequences
         </p>
-        <div className="mt-4 grid grid-cols-3 gap-4 text-sm">
+        <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 text-sm sm:grid sm:grid-cols-3 print:grid print:grid-cols-3">
           <span>Name: ____________</span>
           <span>Date: ________</span>
-          <span className="text-right">Total: ______ / {total}</span>
+          <span className="sm:text-right print:text-right">Total: ______ / {total}</span>
         </div>
         <p className="mt-3 text-sm">
           Time: about {paper.minutes} minutes. Show all your working. Write each

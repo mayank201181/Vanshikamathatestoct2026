@@ -32,7 +32,7 @@ export default async function PaperAnswers({
   if (!paper) notFound();
   const total = paper.questions.reduce((s, q) => s + qaMarks(q), 0);
   return (
-    <div className="mx-auto max-w-3xl rounded-2xl bg-white p-6 text-slate-900 shadow-sm print:rounded-none print:p-0 print:shadow-none">
+    <div className="mx-auto max-w-3xl overflow-x-hidden rounded-2xl bg-white p-4 text-slate-900 shadow-sm sm:p-6 print:overflow-visible print:rounded-none print:p-0 print:shadow-none">
       <div className="no-print mb-5 flex flex-wrap items-center gap-2 text-sm">
         <PrintButton label="🖨️ Print answers" />
         <Link
@@ -53,7 +53,8 @@ export default async function PaperAnswers({
         </p>
       </div>
 
-      <table className="mt-4 w-full border-collapse text-sm">
+      <div className="mt-4 max-w-full overflow-x-auto print:overflow-visible">
+        <table className="w-full border-collapse text-sm">
         <thead>
           <tr>
             <th className="border border-slate-400 bg-slate-100 px-2 py-1.5 text-left">
@@ -89,7 +90,8 @@ export default async function PaperAnswers({
             )),
           )}
         </tbody>
-      </table>
+        </table>
+      </div>
 
       <h2 className="mt-8 text-xl font-extrabold">Worked solutions</h2>
       <ol className="mt-3 space-y-5">
